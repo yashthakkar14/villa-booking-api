@@ -1,0 +1,26 @@
+# Defaults match docker-compose.yml. Override with DB_* variables or DATABASE_URL.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  port: <%= ENV.fetch("DB_PORT", 5433) %>
+  username: <%= ENV.fetch("DB_USER", "postgres") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "postgres") %>
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  # Requests fail fast instead of piling up behind a slow query or a held lock.
+  variables:
+    statement_timeout: 5s
+    lock_timeout: 3s
+
+development:
+  <<: *default
+  database: villa_booking_development
+
+test:
+  <<: *default
+  database: villa_booking_test
+
+production:
+  <<: *default
+  port: <%= ENV.fetch("DB_PORT", 5432) %> # a DATABASE_URL without a port means Postgres' standard one
+  database: villa_booking_production
