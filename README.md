@@ -3,7 +3,7 @@
 Villa listing, details and checkout API with coupons and GST. Ruby 3.4.13, Rails 8.1 (API only), PostgreSQL 18, Redis 7 (used only for the checkout rate limit).
 
 - Live API: https://villa-booking-api.onrender.com/api/v1/villas?check_in=2027-01-14&check_out=2027-01-17&guests=2
-- Postman collection: https://www.postman.com/yashthakkar714-5949505/villa-booking-workspace/collection/3zhh4ry/villa-booking-api
+- Postman collection: https://www.postman.com/yashthakkar714-5949505/villa-booking-workspace/collection/52396870-c6bbc503-0a5c-404a-941a-9973cd298a7c
 
 ## Running the API
 
@@ -43,7 +43,7 @@ The specs cover the pricing rules, every coupon rule, the API responses and erro
 
 All under `/api/v1`. Amounts are strings with two decimals, in INR. The samples use the seed data; use dates in the future.
 
-There's a [Postman collection](https://www.postman.com/yashthakkar714-5949505/villa-booking-workspace/collection/3zhh4ry/villa-booking-api) with every request below. It points at `localUrl` by default; set `baseUrl` to `{{betaUrl}}` to call the deployed API. Each request has a saved local and beta response.
+There's a [Postman collection](https://www.postman.com/yashthakkar714-5949505/villa-booking-workspace/collection/52396870-c6bbc503-0a5c-404a-941a-9973cd298a7c) with every request below. It points at `localUrl` by default; set `baseUrl` to `{{betaUrl}}` to call the deployed API. Each request has a saved local and beta response.
 
 ### `GET /villas`
 
